@@ -1,0 +1,299 @@
+:root {
+  --paper: #ffffff;
+  --soft: #f4f4f0;
+  --ink: #101010;
+  --muted: #666666;
+  --line: #dededb;
+  --gm-black: #0c0c0c;
+  --gm-pink: #ff508b;
+  --font-display: 'Anton', Impact, sans-serif;
+  --font-condensed: 'Barlow Condensed', sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+iframe {
+  max-width: 100%;
+}
+
+.gm-icon {
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: -0.15em;
+}
+
+.btn {
+  flex-shrink: 0;
+  max-width: 100%;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+  line-height: 1.25;
+}
+
+.btn.text-nowrap {
+  white-space: nowrap;
+}
+
+.gm-hero-title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.05;
+}
+
+.gm-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.gm-condensed {
+  font-family: var(--font-condensed);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Header sticky Global Music */
+.gm-header-top {
+  background-color: var(--gm-black);
+  color: #ffffff;
+  min-height: 60px;
+  border-bottom: 1px solid #222;
+}
+
+.gm-logo {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.gm-logo:hover {
+  color: var(--gm-pink);
+}
+
+.gm-header-strip {
+  background-color: var(--paper);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.gm-strip-link {
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 0.65rem 0.9rem;
+  display: inline-block;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.gm-strip-link:hover,
+.gm-strip-link.active {
+  color: var(--gm-pink);
+  border-bottom-color: var(--gm-pink);
+}
+
+.gm-sticky-desktop {
+  position: relative;
+  z-index: 1020;
+}
+
+@media (min-width: 768px) {
+  .gm-sticky-desktop {
+    position: sticky;
+    top: 0;
+  }
+}
+
+.gm-badge-pink {
+  background-color: var(--gm-pink);
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+
+.gm-btn-pink {
+  background-color: var(--gm-pink);
+  color: #ffffff;
+  border: none;
+  font-weight: 700;
+}
+
+.gm-btn-pink:hover {
+  background-color: #e63b76;
+  color: #ffffff;
+}
+
+.gm-btn-black {
+  background-color: var(--gm-black);
+  color: #ffffff;
+  border: 1px solid var(--gm-black);
+  font-weight: 600;
+}
+
+.gm-btn-black:hover {
+  background-color: #262626;
+  color: #ffffff;
+}
+
+/* Hero Split */
+.gm-hero {
+  background-color: var(--soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.gm-hero-media {
+  background: var(--gm-black);
+  color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.gm-tripack-card {
+  background: #ffffff;
+  border: 2px solid var(--gm-black);
+  border-radius: 12px;
+}
+
+.gm-tripack-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+@media (min-width: 576px) {
+  .gm-tripack-thumb {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+}
+
+/* Product Cards */
+.gm-product-card {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 8px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.gm-product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(16, 16, 16, 0.08);
+}
+
+.gm-product-cover {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  width: 100%;
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.gm-goldmine-pill {
+  background-color: var(--soft);
+  border: 1px solid var(--line);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+}
+
+/* Admin & POS Minimalist */
+.gm-admin-sidebar {
+  background-color: var(--gm-black);
+  color: #ffffff;
+  min-height: auto;
+}
+
+@media (min-width: 768px) {
+  .gm-admin-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+}
+
+.gm-scroll-list {
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.gm-scroll-list thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.gm-search-form {
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .gm-search-form {
+    max-width: 420px;
+  }
+}
+
+.gm-admin-link {
+  color: #d4d4d0;
+  text-decoration: none;
+  padding: 0.65rem 1rem;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+}
+
+.gm-admin-link:hover,
+.gm-admin-link.active {
+  background-color: #1f1f1f;
+  color: var(--gm-pink);
+}
+
+.gm-footer {
+  background-color: var(--gm-black);
+  color: #d4d4d0;
+  border-top: 3px solid var(--gm-pink);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
